@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Scents - Catálogo de Fragancias</title>
+    <style>
+        /* --- ESTILOS GLOBALES --- */
+        :root {
+            --bg-principal: #121212;
+            --bg-tarjeta: #1e1e1e;
+            --dorado: #d4af37;
+            --texto-blanco: #ffffff;
+            --texto-gris: #aaaaaa;
+            --hombre: #1d3557;
+            --mujer: #4a154b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--dorado);
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--dorado);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--texto-gris);
+            font-size: 1.1rem;
+        }
+
+        /* --- FILTROS DE NAVEGACIÓN --- */
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-filtro {
+            background-color: transparent;
+            color: var(--texto-blanco);
+            border: 1px solid var(--dorado);
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filtro:hover, .btn-filtro.activo {
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+            font-weight: bold;
+        }
+
+        /* --- GRILLA DE PRODUCTOS --- */
+        .contenedor-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tarjeta-perfume {
+            background-color: var(--bg-tarjeta);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tarjeta-perfume:hover {
+            transform: translateY(-5px);
+            border-color: var(--dorado);
+        }
+
+        /* Indicador de género */
+        .tag-genero {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .tag-genero.hombre { background-color: var(--hombre); }
+        .tag-genero.mujer { background-color: var(--mujer); }
+
+        .info-perfume {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        .marca {
+            color: var(--dorado);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .nombre {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .detalles {
+            font-size: 0.9rem;
+            color: var(--texto-gris);
+            line-height: 1.4;
+        }
+
+        .detalles span {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .precio-seccion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+
+        .precio {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        .calidad-badge {
+            background-color: #333;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>LUXURY SCENTS</h1>
+        <p>Inventario Exclusivo de Alta Perfumería</p>
+    </header>
+
+    <div class="filtros">
+        <button class="btn-filtro activo" onclick="filtrar('todos', this)">Todos</button>
+        <button class="btn-filtro" onclick="filtrar('hombre', this)">Caballeros</button>
+        <button class="btn-filtro" onclick="filtrar('mujer', this)">Damas</button>
+    </div>
+
+    <main class="contenedor-productos" id="lista-perfumes">
+        <!-- Los perfumes se cargarán dinámicamente aquí con JavaScript -->
+    </main>
+
+    <script>
+        // Datos del inventario (Muestra de 6 perfumes basada en tus listas)
+        const perfumes = [
+            { id: "H-01", genero: "hombre", marca: "Chanel", nombre: "Bleu de Chanel", modelo: "Eau de Parfum", precio: "$145.00", calidad: "Premium", duracion: "8-10h" },
+            { id: "H-02", genero: "hombre", marca: "Dior", nombre: "Sauvage", modelo: "Eau de Parfum", precio: "$140.00", calidad: "Premium", duracion: "8-10h" },
+            { id: "H-05", genero: "hombre", marca: "Jean Paul Gaultier", nombre: "Le Male Elixir", modelo: "Parfum", precio: "$135.00", calidad: "Diseñador", duracion: "10h+" },
+            { id: "M-01", genero: "mujer", marca: "Lancôme", nombre: "La Vie Est Belle", modelo: "Eau de Parfum", precio: "$120.00", calidad: "Premium", duracion: "8-10h" },
+            { id: "M-04", genero: "mujer", marca: "Carolina Herrera", nombre: "Good Girl", modelo: "Eau de Parfum", precio: "$130.00", calidad: "Diseñador", duracion: "7-9h" },
+            { id: "M-07", genero: "mujer", marca: "Parfums de Marly", nombre: "Delina", modelo: "Eau de Parfum", precio: "$335.00", calidad: "Nicho", duracion: "10h+" }
+        ];
+
+        // Función para renderizar las tarjetas en la página
+        function cargarPerfumes(lista) {
+            const contenedor = document.getElementById('lista-perfumes');
+            contenedor.innerHTML = ''; // Limpiar contenedor
+
+            lista.forEach(p => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = `tarjeta-perfume`;
+                
+                tarjeta.innerHTML = `
+                    <div class="tag-genero ${p.genero}">${p.genero === 'hombre' ? 'Caballero 🧔' : 'Dama 👩'}</div>
+                    <div class="info-perfume">
+                        <div class="marca">${p.marca}</div>
+                        <div class="nombre">${p.nombre}</div>
+                        <div class="detalles">
+                            <span><strong>Tipo:</strong> ${p.modelo}</span>
+                            <span><strong>Duración:</strong> ${p.duracion}</span>
+                        </div>
+                        <div class="precio-seccion">
+                            <div class="precio">${p.precio}</div>
+                            <div class="calidad-badge">${p.calidad}</div>
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+        // Función para filtrar por género (Todos / Hombre / Mujer)
+        function filtrar(categoria, boton) {
+            // Cambiar clase activa en los botones
+            document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+
+            // Filtrar datos
+            if (categoria === 'todos') {
+                cargarPerfumes(perfumes);
+            } else {
+                const filtrados = perfumes.filter(p => p.genero === categoria);
+                cargarPerfumes(filtrados);
+            }
+        }
+
+        // Carga inicial al abrir la página
+        cargarPerfumes(perfumes);
+    </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

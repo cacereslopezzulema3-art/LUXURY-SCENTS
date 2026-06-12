@@ -1,0 +1,153 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y CONFIGURACIÓN
+   ========================================================================== */
+:root {
+    --bg-principal: #0c0c0e;      /* Fondo profundo casi negro */
+    --bg-tarjeta: #16161a;        /* Fondo gris oscuro para los bloques */
+    --dorado: #d4af37;            /* Color de acento para marcas y títulos */
+    --dorado-brillo: #f3e5ab;     /* Dorado claro para efectos hover */
+    --texto-blanco: #ffffff;      /* Texto principal */
+    --texto-gris: #94a3b8;        /* Texto secundario y etiquetas */
+    --verde-precio: #2ecc71;      /* Color llamativo para los costos */
+    
+    /* Colores temáticos por género */
+    --color-hombre: #1e3a8a;      /* Azul marino sutil */
+    --color-mujer: #701a75;       /* Magenta/Vino sutil */
+}
+
+/* Reinicio de márgenes y box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-blanco);
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. ENCABEZADO (HEADER)
+   ========================================================================== */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--dorado);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--texto-gris);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Línea decorativa divisoria */
+header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: var(--dorado);
+    margin: 20px auto 0 auto;
+}
+
+/* ==========================================================================
+   3. BOTONES DE FILTRO
+   ========================================================================== */
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.btn-filtro {
+    background-color: transparent;
+    color: var(--texto-blanco);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estados Hover y Activo */
+.btn-filtro:hover, 
+.btn-filtro.activo {
+    background-color: var(--dorado);
+    color: var(--bg-principal);
+    border-color: var(--dorado);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+/* ==========================================================================
+   4. SECCIÓN DEL CATÁLOGO (GRILLA)
+   ========================================================================== */
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   5. TARJETA DE PRODUCTO (CARD)
+   ========================================================================== */
+.tarjeta-perfume {
+    background-color: var(--bg-tarjeta);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #27272a;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efecto al pasar el mouse por la tarjeta */
+.tarjeta-perfume:hover {
+    transform: translateY(-8px);
+    border-color: var(--dorado);
+    box-shadow: 0 20px 30px -10px rgba(212, 175, 55, 0.15);
+}
+
+/* Cinta superior de género */
+.tag-genero {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.tag-genero.hombre { 
+    background-color: var(--color-hombre); 
+}
+
+.tag-genero.mujer { 
+    background-color: var(--color-mujer); 
+}
+
+/* Cuerpo de información */
+.info-perfume {
+    padding: 24px;
+    display: flex;
